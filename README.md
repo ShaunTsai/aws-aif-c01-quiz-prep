@@ -234,9 +234,19 @@ Contributions welcome! Please:
 4. Run security checks
 5. Submit a pull request
 
+## ⚠️ Disclaimer
+
+**Educational Use Only**: This project is intended solely for personal study and exam preparation. The questions are derived from publicly available AWS certification prep materials.
+
+**No Warranty**: This tool does not guarantee exam success. Always refer to official AWS documentation and training materials.
+
+**Copyright**: AWS, Amazon Web Services, and related trademarks are property of Amazon.com, Inc. or its affiliates. This project is not affiliated with, endorsed by, or sponsored by Amazon.
+
+**Responsible Use**: Users must provide their own Google Cloud credentials and are responsible for any API costs incurred.
+
 ## 📝 License
 
-This project is for educational purposes only. AWS and related trademarks are property of Amazon.com, Inc.
+This project is for educational purposes only. Use at your own risk.
 
 ## 🙏 Acknowledgments
 
