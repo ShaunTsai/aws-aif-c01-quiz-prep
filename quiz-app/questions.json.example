@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "question": "What is Amazon S3 primarily used for?",
+    "options": {
+      "A": "Object storage",
+      "B": "Relational database",
+      "C": "Message queuing",
+      "D": "Container orchestration"
+    },
+    "correct_answer": "A",
+    "type": "single"
+  },
+  {
+    "id": 2,
+    "question": "Which AWS services are part of the AI/ML stack? (Select TWO)",
+    "options": {
+      "A": "Amazon SageMaker",
+      "B": "Amazon RDS",
+      "C": "Amazon Bedrock",
+      "D": "Amazon VPC",
+      "E": "Amazon Route 53"
+    },
+    "correct_answer": "A, C",
+    "type": "multiple"
+  },
+  {
+    "id": 3,
+    "question": "What does the acronym 'LLM' stand for in AI?",
+    "options": {
+      "A": "Large Language Model",
+      "B": "Linear Learning Method",
+      "C": "Logical Language Mapping",
+      "D": "Long-term Learning Memory"
+    },
+    "correct_answer": "A",
+    "type": "single"
+  }
+]

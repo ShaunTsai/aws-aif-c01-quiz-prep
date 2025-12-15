@@ -57,9 +57,13 @@ tmp/
 *.log
 logs/
 
-# Quiz app specific
+# Quiz app specific - user's questions
+quiz-app/questions.json
 quiz-app/questions.json.backup
 AIF-C01_Exam_Questions_clean.txt
+*_Exam_Questions.txt
+answers.csv
+answers.md
 
 # PDF files (exam materials)
 *.pdf

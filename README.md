@@ -1,18 +1,20 @@
-# 🎓 AWS AIF-C01 Quiz Prep Application
+# 🎓 AI-Powered Quiz Application Framework
 
-An interactive quiz application for AWS AI Practitioner (AIF-C01) exam preparation, powered by Google Gemini 3 Pro for intelligent explanations.
+A customizable quiz application framework with AI-powered explanations using Google Gemini 3 Pro. Perfect for exam preparation, training, or educational purposes.
 
-![AWS](https://img.shields.io/badge/AWS-AIF--C01-FF9900?style=flat&logo=amazon-aws)
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat&logo=python)
 ![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=flat&logo=flask)
 ![Gemini](https://img.shields.io/badge/Gemini-3.0%20Pro-4285F4?style=flat&logo=google)
+![License](https://img.shields.io/badge/License-Educational-green)
+
+> **Note**: This is a quiz framework. You need to provide your own questions and answers. See [HOW_TO_ADD_QUESTIONS.md](HOW_TO_ADD_QUESTIONS.md) for instructions.
 
 ## ✨ Features
 
-### 📚 Complete Question Bank
-- **224 AWS AI Practitioner exam questions**
-- Single choice, multiple choice, and matching questions
-- All questions with verified answers
+### 📚 Flexible Question System
+- Support for single choice, multiple choice, and matching questions
+- JSON-based question format (easy to create and edit)
+- Unlimited questions supported
 - Progress tracking and scoring
 
 ### 🤖 AI-Powered Explanations
@@ -46,11 +48,20 @@ An interactive quiz application for AWS AI Practitioner (AIF-C01) exam preparati
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd "AWS AIF-C01 Prep"
+   git clone https://github.com/ShaunTsai/aws-aif-c01-quiz-prep.git
+   cd aws-aif-c01-quiz-prep
    ```
 
-2. **Set up Google Cloud credentials**
+2. **Add your questions** ⚠️ **REQUIRED**
+   ```bash
+   cd quiz-app
+   cp questions.json.example questions.json
+   # Edit questions.json with your own questions
+   ```
+   
+   See [HOW_TO_ADD_QUESTIONS.md](HOW_TO_ADD_QUESTIONS.md) for detailed instructions.
+
+3. **Set up Google Cloud credentials**
    ```bash
    # Authenticate with Google Cloud
    gcloud auth application-default login
@@ -59,24 +70,23 @@ An interactive quiz application for AWS AI Practitioner (AIF-C01) exam preparati
    export GOOGLE_APPLICATION_CREDENTIALS="/path/to/credentials.json"
    ```
 
-3. **Configure environment variables**
+4. **Configure environment variables**
    ```bash
-   cd quiz-app
    cp .env.example .env
    # Edit .env and add your Google Cloud Project ID
    ```
 
-4. **Install dependencies**
+5. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-5. **Run the application**
+6. **Run the application**
    ```bash
    python app.py
    ```
 
-6. **Open in browser**
+7. **Open in browser**
    ```
    http://127.0.0.1:5000
    ```
@@ -121,26 +131,26 @@ An interactive quiz application for AWS AI Practitioner (AIF-C01) exam preparati
 - **Frontend**: Vanilla JavaScript, HTML5, CSS3
 - **AI Model**: Google Gemini 3 Pro Preview
 - **Storage**: Browser localStorage
-- **Data**: 224 questions from AWS AIF-C01 exam prep
+- **Data**: JSON-based question format (user-provided)
 
 ### Project Structure
 
 ```
-AWS AIF-C01 Prep/
+aws-aif-c01-quiz-prep/
 ├── quiz-app/
-│   ├── app.py                 # Flask backend
-│   ├── questions.json         # 224 questions with answers
-│   ├── requirements.txt       # Python dependencies
-│   ├── .env.example          # Environment template
+│   ├── app.py                    # Flask backend
+│   ├── questions.json.example    # Sample questions format
+│   ├── questions.json            # Your questions (not included)
+│   ├── requirements.txt          # Python dependencies
+│   ├── .env.example             # Environment template
 │   ├── templates/
-│   │   └── index.html        # Main page
+│   │   └── index.html           # Main page
 │   └── static/
-│       ├── style.css         # Styling
-│       └── script.js         # Frontend logic
-├── answers.csv               # Answer key
-├── AIF-C01_Exam_Questions.txt # Source questions
-├── START_QUIZ_APP.sh         # Quick start script
-└── README.md                 # This file
+│       ├── style.css            # Styling
+│       └── script.js            # Frontend logic
+├── HOW_TO_ADD_QUESTIONS.md      # Question format guide
+├── START_QUIZ_APP.sh            # Quick start script
+└── README.md                    # This file
 ```
 
 ### API Endpoints
@@ -210,19 +220,21 @@ python temporary/verify_questions.py
 python temporary/debug_questions.py
 ```
 
-## 📊 Question Types
+## 📊 Question Types Supported
 
-- **Single Choice** (majority): Select one correct answer
+- **Single Choice**: Select one correct answer
 - **Multiple Choice**: Select 2-4 correct answers
 - **Matching**: Match items or order steps
 
-## 🎯 Study Tips
+See [HOW_TO_ADD_QUESTIONS.md](HOW_TO_ADD_QUESTIONS.md) for format details.
 
-1. **Go through all 224 questions** systematically
-2. **Focus on wrong answers** - read AI explanations carefully
-3. **Review AWS service names** and use cases
-4. **Understand concepts**, not just memorize
-5. **Retake missed questions** until you get them right
+## 🎯 Use Cases
+
+- **Exam Preparation**: Create practice tests for any certification
+- **Training Programs**: Build custom quizzes for employee training
+- **Education**: Create interactive learning materials
+- **Self-Study**: Test your knowledge on any topic
+- **Team Learning**: Share quiz sets with study groups
 
 ## 🤝 Contributing
 
@@ -236,13 +248,15 @@ Contributions welcome! Please:
 
 ## ⚠️ Disclaimer
 
-**Educational Use Only**: This project is intended solely for personal study and exam preparation. The questions are derived from publicly available AWS certification prep materials.
+**Framework Only**: This repository provides a quiz application framework. It does NOT include any exam questions or copyrighted content.
 
-**No Warranty**: This tool does not guarantee exam success. Always refer to official AWS documentation and training materials.
+**User Responsibility**: Users must provide their own questions and answers. Do not use copyrighted or proprietary exam content.
 
-**Copyright**: AWS, Amazon Web Services, and related trademarks are property of Amazon.com, Inc. or its affiliates. This project is not affiliated with, endorsed by, or sponsored by Amazon.
+**Educational Use**: This tool is for educational purposes only. Users are responsible for ensuring their content complies with applicable laws and regulations.
 
-**Responsible Use**: Users must provide their own Google Cloud credentials and are responsible for any API costs incurred.
+**API Costs**: Users must provide their own Google Cloud credentials and are responsible for any API costs incurred.
+
+**No Affiliation**: This project is not affiliated with, endorsed by, or sponsored by any certification body or organization.
 
 ## 📝 License
 
