@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "name": "Security Check Before Commit",
+  "description": "Scans the codebase for sensitive environmental parameters like API keys, project IDs, passwords, tokens, and other credentials before files are committed to version control",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.py",
+      "**/*.js",
+      "**/*.ts",
+      "**/*.jsx",
+      "**/*.tsx",
+      "**/*.env",
+      "**/*.json",
+      "**/*.yaml",
+      "**/*.yml",
+      "**/*.sh",
+      "**/*.config.js",
+      "**/*.conf"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the modified files for any sensitive information that should not be committed to a public repository. Check for:\n- API keys (AWS, Google Cloud, OpenAI, etc.)\n- Project IDs\n- Database credentials (usernames, passwords, connection strings)\n- Authentication tokens\n- Secret keys\n- Private keys\n- OAuth credentials\n- Email/SMTP passwords\n- Any hardcoded sensitive values\n\nIf you find any sensitive data:\n1. Alert the user immediately with specific file locations and line numbers\n2. Suggest moving these values to environment variables\n3. Recommend adding the sensitive files to .gitignore\n4. Provide guidance on using .env files with .env.example templates\n\nIf no sensitive data is found, confirm the files are safe to commit."
+  }
+}

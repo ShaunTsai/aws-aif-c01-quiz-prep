@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Left Panel */
+.left-panel {
+    width: 350px;
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #232f3e;
+    color: white;
+}
+
+.header h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.question-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.question-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.question-item:hover {
+    background: #e9ecef;
+}
+
+.question-item.active {
+    background: #fff3cd;
+    border-left-color: #ff9900;
+}
+
+.question-item.correct {
+    background: #d4edda;
+    border-left-color: #28a745;
+}
+
+.question-item.incorrect {
+    background: #f8d7da;
+    border-left-color: #dc3545;
+}
+
+.question-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.question-number {
+    font-weight: 600;
+    color: #232f3e;
+}
+
+.question-type {
+    font-size: 11px;
+    padding: 2px 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    color: #666;
+}
+
+.question-preview {
+    font-size: 13px;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Right Panel */
+.right-panel {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.question-display {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.question-display h3 {
+    color: #232f3e;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+.options-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.option {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.option:hover {
+    background: #e9ecef;
+    border-color: #ff9900;
+}
+
+.option.selected {
+    background: #fff3cd;
+    border-color: #ff9900;
+}
+
+.option.correct {
+    background: #d4edda;
+    border-color: #28a745;
+}
+
+.option.incorrect {
+    background: #f8d7da;
+    border-color: #dc3545;
+}
+
+.option-label {
+    font-weight: 600;
+    color: #232f3e;
+    margin-right: 8px;
+}
+
+.explanation-container {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 4px solid #ff9900;
+}
+
+.explanation-container h3 {
+    color: #232f3e;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.explanation-container h3::before {
+    content: "🤖";
+    margin-right: 8px;
+}
+
+.explanation-content {
+    line-height: 1.8;
+    color: #555;
+    white-space: pre-wrap;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #ff9900;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Show Explanation Button */
+.show-explanation-btn {
+    background: #ff9900;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.show-explanation-btn:hover {
+    background: #ec7211;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 153, 0, 0.3);
+}
+
+.show-explanation-btn:active {
+    transform: translateY(0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

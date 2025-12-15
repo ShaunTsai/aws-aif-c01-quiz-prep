@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS AIF-C01 Quiz Prep</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel: Question List -->
+        <div class="left-panel">
+            <div class="header">
+                <h2>AWS AIF-C01 Exam</h2>
+                <div class="stats">
+                    <span id="progress">0 / {{ total_questions }}</span>
+                    <span id="score">Score: 0%</span>
+                </div>
+            </div>
+            <div class="question-list" id="questionList">
+                <!-- Questions will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Right Panel: Question Display -->
+        <div class="right-panel">
+            <div class="question-display" id="questionDisplay">
+                <h3>Select a question from the left panel</h3>
+            </div>
+            
+            <div class="options-container" id="optionsContainer">
+                <!-- Options will be loaded here -->
+            </div>
+            
+            <div class="explanation-container" id="explanationContainer" style="display: none;">
+                <h3>AI Explanation</h3>
+                <div class="explanation-content" id="explanationContent">
+                    <!-- AI explanation will appear here -->
+                </div>
+            </div>
+            
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Getting AI explanation...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
